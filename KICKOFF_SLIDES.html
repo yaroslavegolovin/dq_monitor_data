@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>DQ Monitor — Kickoff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4ecdc;
+    --ink: #1a1410;
+    --ink-soft: #4a3f33;
+    --rule: #c9b896;
+    --accent-red: #b8290b;
+    --accent-green: #2d5a2d;
+    --accent-blue: #1e3a5f;
+    --highlight: #f0d878;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #2a241c;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    height: 100vh;
+  }
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide {
+    width: min(1100px, 95vw);
+    aspect-ratio: 16 / 9.5;
+    max-height: 92vh;
+    background: var(--paper);
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    padding: 56px 72px;
+    display: none;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(0,0,0,0.015) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(0,0,0,0.015) 0%, transparent 50%);
+  }
+  .slide.active { display: flex; animation: fadeIn 0.35s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--ink);
+  }
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 28px;
+  }
+  .header-bar .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .header-bar .pageno {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ink-soft);
+  }
+  .header-bar .pageno strong {
+    color: var(--accent-red);
+    font-weight: 700;
+  }
+
+  /* SLIDE 1 — Title */
+  .slide-1 .masthead {
+    margin-top: 12px;
+  }
+  .slide-1 .super {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 24px;
+  }
+  .slide-1 h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(60px, 8vw, 104px);
+    line-height: 0.92;
+    letter-spacing: -2.5px;
+    margin-bottom: 24px;
+  }
+  .slide-1 h1 .amp {
+    color: var(--accent-red);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .slide-1 .subhead {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 36px;
+  }
+  .slide-1 .meta {
+    display: flex;
+    gap: 48px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .slide-1 .meta-item .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .slide-1 .meta-item .value {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+  }
+  .slide-1 .stamp {
+    position: absolute;
+    right: 72px;
+    top: 80px;
+    border: 3px solid var(--accent-red);
+    color: var(--accent-red);
+    padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transform: rotate(8deg);
+  }
+
+  /* SLIDE 2 — Problem & Mission */
+  .slide-2 h2,
+  .slide-3 h2,
+  .slide-4 h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .slide-2 .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    flex: 1;
+  }
+  .slide-2 .col-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .slide-2 .pain-list {
+    list-style: none;
+    counter-reset: pain;
+  }
+  .slide-2 .pain-list li {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 12px 0 12px 38px;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+    counter-increment: pain;
+  }
+  .slide-2 .pain-list li::before {
+    content: counter(pain, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-red);
+  }
+  .slide-2 .pain-list li:last-child { border-bottom: none; }
+  .slide-2 .mission {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 32px;
+    margin-top: 8px;
+  }
+  .slide-2 .mission .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--highlight);
+    margin-bottom: 12px;
+  }
+  .slide-2 .mission p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.35;
+    margin-bottom: 18px;
+  }
+  .slide-2 .mission p strong {
+    background: var(--accent-red);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .slide-2 .mission .punch {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--highlight);
+    line-height: 1.4;
+    border-top: 1px solid rgba(244, 236, 220, 0.2);
+    padding-top: 14px;
+  }
+
+  /* SLIDE 3 — Approach */
+  .slide-3 .lede {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+    max-width: 800px;
+    line-height: 1.4;
+  }
+  .slide-3 .steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    flex: 1;
+    align-content: center;
+  }
+  .slide-3 .step {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 18px 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide-3 .step .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent-red);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .slide-3 .step .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .slide-3 .step .desc {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    margin-top: auto;
+  }
+  .slide-3 .step.highlight {
+    background: var(--highlight);
+    border-color: var(--ink);
+    transform: translateY(-8px);
+    box-shadow: 0 8px 0 var(--ink);
+  }
+  .slide-3 .step.highlight .num { color: var(--ink); }
+  .slide-3 .arrow {
+    align-self: center;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+  }
+  .slide-3 .footer-note {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .slide-3 .footer-note strong {
+    color: var(--accent-red);
+    font-weight: 700;
+  }
+
+  /* SLIDE 4 — Roles & Schedule */
+  .slide-4 .split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 36px;
+    flex: 1;
+  }
+  .slide-4 .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .roles-list { list-style: none; }
+  .roles-list li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .roles-list li:last-child { border-bottom: none; }
+  .roles-list .icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .roles-list strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .roles-list .resp {
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  .timeline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .timeline .row {
+    display: grid;
+    grid-template-columns: 90px 16px 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 5.5px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .timeline .row:last-child { border-bottom: none; }
+  .timeline .date { font-weight: 700; }
+  .timeline .marker { text-align: center; }
+  .timeline .review { color: var(--accent-blue); font-weight: 700; }
+  .timeline .danger { color: var(--accent-red); font-weight: 700; }
+  .timeline .desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .timeline .desc strong { font-weight: 700; }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: rgba(20, 20, 20, 0.6);
+    padding: 8px 14px;
+    border-radius: 100px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .nav button {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid rgba(244, 236, 220, 0.3);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .nav button:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .nav .indicator {
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    min-width: 50px;
+    text-align: center;
+  }
+  .nav .indicator strong { color: var(--highlight); }
+  .hint {
+    position: fixed;
+    bottom: 14px;
+    right: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(244, 236, 220, 0.4);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============ SLIDE 1 — TITLE ============ -->
+  <section class="slide slide-1 active" data-slide="1">
+    <div class="header-bar">
+      <span class="kicker">ИИ360 · Проектная школа · 16 мая 2026</span>
+      <span class="pageno"><strong>01</strong> / 04</span>
+    </div>
+
+    <div class="stamp">KICKOFF</div>
+
+    <div class="masthead">
+      <div class="super">Двухнедельный проект · команда №20</div>
+      <h1>DQ Monitor<br><span class="amp">&amp;</span> Антифрод</h1>
+      <p class="subhead">
+        Как доказать на цифрах, что грязные данные стоят банку миллионов —
+        и построить инструмент, который это покажет.
+      </p>
+    </div>
+
+    <div class="meta">
+      <div class="meta-item">
+        <div class="label">Старт</div>
+        <div class="value">16 мая</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Защита</div>
+        <div class="value">25 мая</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Стек</div>
+        <div class="value">Python · Streamlit · Docker</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Подход</div>
+        <div class="value">Rule-based, без ML</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2 — PROBLEM & MISSION ============ -->
+  <section class="slide slide-2" data-slide="2">
+    <div class="header-bar">
+      <span class="kicker">Заказчик · Антифрод-команда банка</span>
+      <span class="pageno"><strong>02</strong> / 04</span>
+    </div>
+
+    <h2>Боль и миссия</h2>
+
+    <div class="columns">
+      <div>
+        <div class="col-label">Что говорит заказчик</div>
+        <ol class="pain-list">
+          <li>Антифрод-правила работают плохо, фрод проходит через систему</li>
+          <li>В хранилище подозревают грязь: пропуски, опечатки, рассогласования</li>
+          <li>Никто не измерял, как сильно качество данных влияет на детекцию</li>
+          <li>Дата-инженеры не знают, что чинить в первую очередь</li>
+        </ol>
+      </div>
+
+      <div>
+        <div class="col-label">Ваша миссия</div>
+        <div class="mission">
+          <div class="label">за 2 недели</div>
+          <p>
+            Построить инструмент, который найдет DQ-проблемы, очистит данные и
+            <strong>докажет цифрой</strong>, сколько фрода теряется из-за грязи.
+          </p>
+          <div class="punch">
+            «Чистые данные = +N пойманных фродов = ≈M млн ₽ в год»
+            — вот что вы скажете жюри.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3 — APPROACH ============ -->
+  <section class="slide slide-3" data-slide="3">
+    <div class="header-bar">
+      <span class="kicker">Пайплайн приложения · от загрузки до рекомендаций</span>
+      <span class="pageno"><strong>03</strong> / 04</span>
+    </div>
+
+    <h2>Как мы это делаем</h2>
+    <p class="lede">
+      Пять страниц приложения, пять этапов пайплайна. Защита: side-by-side сравнение детекции на грязных и чистых данных.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 / Upload</div>
+        <div class="title">Загрузка CSV</div>
+        <div class="desc">~150k транзакций банка с зашитыми DQ-проблемами</div>
+      </div>
+      <div class="step">
+        <div class="num">02 / Profile</div>
+        <div class="title">4 измерения качества</div>
+        <div class="desc">Completeness · Validity · Consistency · Uniqueness</div>
+      </div>
+      <div class="step">
+        <div class="num">03 / Clean</div>
+        <div class="title">Настраиваемая очистка</div>
+        <div class="desc">Удаление мусора + восстановление того, что можно спасти</div>
+      </div>
+      <div class="step highlight">
+        <div class="num">04 / Detect ★</div>
+        <div class="title">Антифрод dirty vs clean</div>
+        <div class="desc">R1 карусели · R2 ночные выводы · R3 рисковые категории</div>
+      </div>
+      <div class="step">
+        <div class="num">05 / Advise</div>
+        <div class="title">Рекомендации</div>
+        <div class="desc">Конкретные действия для дата-инженеров банка</div>
+      </div>
+    </div>
+
+    <div class="footer-note" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div>
+        <strong>📖 Рисковые категории (R3)</strong>
+        &nbsp;·&nbsp; <code style="background: rgba(0,0,0,0.06); padding: 1px 5px;">gambling</code> — казино, букмекеры.
+        <code style="background: rgba(0,0,0,0.06); padding: 1px 5px;">wire_transfer_abroad</code> — переводы за рубеж (SWIFT, Wise).
+        <code style="background: rgba(0,0,0,0.06); padding: 1px 5px;">crypto_exchange</code> — биржи крипты.
+        Объединяет одно: оттуда деньги не вернуть.
+      </div>
+      <div>
+        <strong>⚠ Про <code style="background: rgba(0,0,0,0.06); padding: 1px 5px;">is_flagged</code></strong>
+        &nbsp;·&nbsp; В датасете есть колонка с пометками старой системы банка.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4 — ROLES & SCHEDULE ============ -->
+  <section class="slide slide-4" data-slide="4">
+    <div class="header-bar">
+      <span class="kicker">Команда · расписание · договоренности</span>
+      <span class="pageno"><strong>04</strong> / 04</span>
+    </div>
+
+    <h2>Кто, что, когда</h2>
+
+    <div class="split">
+      <div>
+        <div class="section-title">6 ролей</div>
+        <ul class="roles-list">
+          <li>
+            <span class="icon">🎯</span>
+            <span><strong>Team Lead</strong> <span class="resp">— скоуп, ритм, защита, точка связи с ментором</span></span>
+          </li>
+          <li>
+            <span class="icon">⚙️</span>
+            <span><strong>Backend / Pipeline</strong> <span class="resp">— cleaner.py, Docker, оркестрация</span></span>
+          </li>
+          <li>
+            <span class="icon">📊</span>
+            <span><strong>DQ Analyst</strong> <span class="resp">— profiler.py, dq_scorer.py</span></span>
+          </li>
+          <li>
+            <span class="icon">🚨</span>
+            <span><strong>Antifraud Engineer</strong> <span class="resp">— antifraud_rules.py, метрики</span></span>
+          </li>
+          <li>
+            <span class="icon">🎨</span>
+            <span><strong>Frontend / Viz</strong> <span class="resp">— UX страниц, доп. графики</span></span>
+          </li>
+          <li>
+            <span class="icon">✅</span>
+            <span><strong>QA / Storyteller</strong> <span class="resp">— тесты, бизнес-рекомендации, нарратив</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-title">10 дней</div>
+        <div class="timeline">
+          <div class="row"><span class="date">16 мая</span><span class="marker">●</span><span class="desc">Kickoff · мы здесь</span></div>
+          <div class="row"><span class="date">17 мая</span><span class="marker">○</span><span class="desc">Profiling</span></div>
+          <div class="row"><span class="date">18 мая</span><span class="marker review">▲</span><span class="desc"><strong>Мидревью</strong> + cleaning + Antifraud Rules</span></div>
+          <div class="row"><span class="date">22 мая</span><span class="marker review">▲</span><span class="desc"><strong>Ревью</strong> + Antifraud Demo + polish</span></div>
+          <div class="row"><span class="date">23 мая</span><span class="marker">○</span><span class="desc">Stretch goals</span></div>
+          <div class="row"><span class="date">24 мая</span><span class="marker danger">★</span><span class="desc"><strong>Репетиции</strong></span></div>
+          <div class="row"><span class="date">25 мая</span><span class="marker danger">★</span><span class="desc"><strong>ЗАЩИТА</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<nav class="nav">
+  <button id="prev" aria-label="Назад">‹</button>
+  <span class="indicator"><strong id="curr">01</strong> / 04</span>
+  <button id="next" aria-label="Вперёд">›</button>
+</nav>
+
+<div class="hint">← → стрелки · F11 на полный экран</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  const curr = document.getElementById('curr');
+
+  function show(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    curr.textContent = String(current + 1).padStart(2, '0');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('next').addEventListener('click', () => show(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      show(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      show(current - 1);
+    } else if (e.key === 'Home') { show(0); }
+    else if (e.key === 'End') { show(total - 1); }
+  });
+</script>
+
+</body>
+</html>
